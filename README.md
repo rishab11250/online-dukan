@@ -3,7 +3,7 @@
 A complete, production-ready e-commerce storefront and admin console built with **Next.js 16 (App Router)**, **TypeScript**, **MongoDB + Mongoose**, **Auth.js v5**, **Zustand**, **React Hook Form + Zod**, and **Tailwind CSS v4**.
 
 - **Repository**: [github.com/rishab11250/online-dukan](https://github.com/rishab11250/online-dukan)
-- **Live Demo**: _Add your Vercel deployment URL here_
+- **Live Demo**: [online-dukan.vercel.app](https://online-dukan.vercel.app)
 
 ---
 
@@ -190,4 +190,14 @@ Because orders are fulfilled via **Cash on Delivery (COD)**:
 
 ## Screenshots
 
-> _Add screenshots of your Storefront (`/`, `/products`, `/cart`) and Admin Panel (`/admin`, `/admin/orders`) here before submission._
+### Storefront — Home
+![Online Dukan Home](docs/screenshots/home.png)
+
+### Storefront — Products Catalog & Filters
+![Online Dukan Products](docs/screenshots/products.png)
+
+### Admin Console — Dashboard & Revenue Ledger
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
+
+### Admin Console — Manage Products
+![Admin Products](docs/screenshots/admin-products.png)
