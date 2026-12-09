@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useActionState } from "react";
-import { googleSignInAction, loginAction } from "@/actions/auth.actions";
+import { loginAction } from "@/actions/auth.actions";
+import GoogleSignInButton from "@/components/auth/GoogleSignInButton";
 import type { ActionResult } from "@/types/products";
 
 export default function LoginPage() {
@@ -93,20 +94,7 @@ export default function LoginPage() {
         </button>
       </form>
 
-      <div className="my-5 flex items-center gap-3 text-xs text-slate-400">
-        <span className="h-px flex-1 bg-slate-200" />
-        OR
-        <span className="h-px flex-1 bg-slate-200" />
-      </div>
-
-      <form action={googleSignInAction.bind(null, callbackUrl)}>
-        <button
-          type="submit"
-          className="w-full rounded-xl border border-slate-300 bg-white py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
-        >
-          Continue with Google
-        </button>
-      </form>
+      <GoogleSignInButton callbackUrl={callbackUrl} />
 
       <p className="mt-6 text-center text-sm text-slate-600">
         New here?{" "}

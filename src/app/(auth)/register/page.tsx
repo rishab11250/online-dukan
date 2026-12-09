@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useActionState } from "react";
 import { registerUserAction } from "@/actions/auth.actions";
+import GoogleSignInButton from "@/components/auth/GoogleSignInButton";
 import type { ActionResult } from "@/types/products";
 
 export default function RegisterPage() {
@@ -120,6 +121,8 @@ export default function RegisterPage() {
           {isPending ? "Creating account..." : "Create Account"}
         </button>
       </form>
+
+      <GoogleSignInButton callbackUrl={callbackUrl} />
 
       <p className="mt-6 text-center text-sm text-slate-600">
         Already have an account?{" "}
