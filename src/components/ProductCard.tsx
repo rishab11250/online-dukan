@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Heart, ShoppingCart, Star } from "lucide-react";
+import { Heart, Minus, Plus, ShoppingCart, Star } from "lucide-react";
 import type { ProductDTO } from "@/types/products";
 import { formatCurrency } from "@/lib/format";
 import { useWishlistStore } from "@/lib/stores/wishlist.store";
@@ -12,7 +12,14 @@ type ProductCardProps = {
 };
 
 export default function ProductCard({ data }: ProductCardProps) {
-  const { addItem } = useCartActions();
+  const {
+    items,
+    hasHydrated: cartHydrated,
+    addItem,
+    increaseQuantity,
+    decreaseQuantity,
+    removeItem,
+  } = useCartActions();
   const wishlistIds = useWishlistStore((s) => s.productIds);
   const wishlistHydrated = useWishlistStore((s) => s.hasHydrated);
   const toggleWishlist = useWishlistStore((s) => s.toggleItem);
@@ -20,6 +27,10 @@ export default function ProductCard({ data }: ProductCardProps) {
   const wishlisted = wishlistHydrated && wishlistIds.includes(data.id);
   const defaultVariant = data.variants[0]?.value ?? "Standard";
   const inStock = data.isActive && data.stock > 0;
+  const cartItem = cartHydrated
+    ? items.find((i) => i.productId === data.id && i.variant === defaultVariant)
+    : undefined;
+  const cartQty = cartItem?.quantity ?? 0;
 
   return (
     <article className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
@@ -73,25 +84,54 @@ export default function ProductCard({ data }: ProductCardProps) {
           </p>
         </div>
 
-        <button
-          type="button"
-          disabled={!inStock}
-          onClick={() =>
-            addItem({
-              productId: data.id,
-              name: data.name,
-              price: data.price,
-              image: data.image,
-              variant: defaultVariant,
-              stock: data.stock,
-              quantity: 1,
-            })
-          }
-          className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
-        >
-          <ShoppingCart className="h-3.5 w-3.5" />
-          Add
-        </button>
+        {cartQty > 0 ? (
+          <div className="inline-flex items-center rounded-full border border-slate-300 bg-white px-1 py-0.5">
+            <button
+              type="button"
+              onClick={() =>
+                cartQty === 1
+                  ? removeItem(data.id, defaultVariant)
+                  : decreaseQuantity(data.id, defaultVariant)
+              }
+              aria-label="Decrease quantity"
+              className="rounded-full p-1.5 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+            >
+              <Minus className="h-3.5 w-3.5" />
+            </button>
+            <span className="min-w-7 text-center text-xs font-semibold text-slate-900">
+              {cartQty}
+            </span>
+            <button
+              type="button"
+              disabled={cartQty >= data.stock}
+              onClick={() => increaseQuantity(data.id, defaultVariant)}
+              aria-label="Increase quantity"
+              className="rounded-full p-1.5 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 disabled:opacity-40"
+            >
+              <Plus className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            disabled={!inStock}
+            onClick={() =>
+              addItem({
+                productId: data.id,
+                name: data.name,
+                price: data.price,
+                image: data.image,
+                variant: defaultVariant,
+                stock: data.stock,
+                quantity: 1,
+              })
+            }
+            className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+          >
+            <ShoppingCart className="h-3.5 w-3.5" />
+            Add
+          </button>
+        )}
       </div>
     </article>
   );
