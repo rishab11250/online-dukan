@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useCartActions } from "@/hooks/useCartActions";
+import ProductImage from "@/components/ProductImage";
 import { calculateShippingFee, formatCurrency, FREE_SHIPPING_THRESHOLD } from "@/lib/format";
 
 export default function CartPage() {
@@ -77,7 +78,7 @@ export default function CartPage() {
                 className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-center gap-4">
-                  <img
+                  <ProductImage
                     src={item.image}
                     alt={item.name}
                     className="h-20 w-20 rounded-xl bg-slate-100 object-cover"

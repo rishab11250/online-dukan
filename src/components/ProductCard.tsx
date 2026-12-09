@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Heart, Minus, Plus, ShoppingCart, Star } from "lucide-react";
+import ProductImage from "@/components/ProductImage";
 import type { ProductDTO } from "@/types/products";
 import { formatCurrency } from "@/lib/format";
 import { useWishlistStore } from "@/lib/stores/wishlist.store";
@@ -37,7 +38,7 @@ export default function ProductCard({ data }: ProductCardProps) {
       <div>
         <div className="relative overflow-hidden rounded-xl bg-slate-100">
           <Link href={`/products/${data.id}`} className="block">
-            <img
+            <ProductImage
               src={data.image}
               alt={data.name}
               className="h-52 w-full object-cover transition duration-300 group-hover:scale-105"

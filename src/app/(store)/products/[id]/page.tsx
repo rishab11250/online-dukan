@@ -4,6 +4,7 @@ import { Star } from "lucide-react";
 import { formatCurrency } from "@/lib/format";
 import { getProductByIdOrSlug, listProducts } from "@/lib/services/product.service";
 import BackButton from "@/components/store/BackButton";
+import ProductImage from "@/components/ProductImage";
 import ProductDetailActions from "@/components/store/ProductDetailActions";
 import ReviewSection from "@/components/store/ReviewSection";
 import RelatedProducts from "@/components/store/RelatedProducts";
@@ -42,7 +43,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       <div className="grid gap-8 rounded-3xl border border-slate-200 bg-white p-6 lg:grid-cols-2 lg:p-8">
         <div className="space-y-3">
           <div className="overflow-hidden rounded-2xl bg-slate-100">
-            <img
+            <ProductImage
               src={product.image}
               alt={product.name}
               className="h-96 w-full object-cover"
@@ -51,7 +52,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           {product.images.length > 1 && (
             <div className="grid grid-cols-4 gap-2">
               {product.images.slice(0, 4).map((img, i) => (
-                <img
+                <ProductImage
                   key={i}
                   src={img}
                   alt={`${product.name} view ${i + 1}`}

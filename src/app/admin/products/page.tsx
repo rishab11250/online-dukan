@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/auth-helpers";
 import { getCategoryTree, listProducts } from "@/lib/services/product.service";
 import { formatCurrency } from "@/lib/format";
 import DeleteProductButton from "@/components/admin/DeleteProductButton";
+import ProductImage from "@/components/ProductImage";
 
 export const dynamic = "force-dynamic";
 
@@ -105,7 +106,7 @@ export default async function AdminProductsPage({
                 <tr key={p.id} className="hover:bg-slate-50">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      <img
+                      <ProductImage
                         src={p.image}
                         alt={p.name}
                         className="h-10 w-10 rounded-lg bg-slate-100 object-cover"

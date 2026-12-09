@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Heart, ShoppingCart, Trash2 } from "lucide-react";
 import { useWishlistStore } from "@/lib/stores/wishlist.store";
 import { useCartActions } from "@/hooks/useCartActions";
+import ProductImage from "@/components/ProductImage";
 import { formatCurrency } from "@/lib/format";
 import type { ProductDTO } from "@/types/products";
 
@@ -84,7 +85,7 @@ export default function WishlistPage() {
               >
                 <div>
                   <Link href={`/products/${product.id}`}>
-                    <img
+                    <ProductImage
                       src={product.image}
                       alt={product.name}
                       className="h-44 w-full rounded-xl bg-slate-100 object-cover"

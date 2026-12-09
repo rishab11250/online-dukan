@@ -5,6 +5,7 @@ import { getOrderByIdForActor } from "@/lib/services/order.service";
 import { getAllowedTransitions, ORDER_STATUS_META } from "@/lib/order-status";
 import { formatCurrency, formatDateTime } from "@/lib/format";
 import AdminOrderActions from "@/components/admin/AdminOrderActions";
+import ProductImage from "@/components/ProductImage";
 
 export const dynamic = "force-dynamic";
 
@@ -58,7 +59,7 @@ export default async function AdminOrderDetailPage({
             {order.items.map((item, idx) => (
               <li key={idx} className="flex items-center justify-between gap-3 py-3">
                 <div className="flex items-center gap-3">
-                  <img
+                  <ProductImage
                     src={item.image}
                     alt={item.name}
                     className="h-12 w-12 rounded-lg bg-slate-100 object-cover"
